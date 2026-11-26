@@ -1,4 +1,5 @@
 import { Session } from '../game/session';
+import { prepareQuestions } from '../quiz/shuffle';
 import type { Quiz } from '../quiz/types';
 import { Hud } from './hud';
 import { summarize } from './result-summary';
@@ -47,7 +48,7 @@ export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): vo
 
   function play(): void {
     show(null);
-    const race = session.begin(quiz.questions, quiz.settings);
+    const race = session.begin(prepareQuestions(quiz.questions, quiz.settings.shuffle), quiz.settings);
     hud.show(race);
   }
 

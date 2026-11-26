@@ -5,6 +5,8 @@ import { h } from '../dom';
 import { icon, mark } from '../icons';
 import { T } from '../strings';
 import './editor.css';
+import { copyLink, filePanel, playTest, settingsPanel, sharePanel } from './panels';
+import { P } from './panel-strings';
 import { questionCard } from './question-card';
 import { loadDraft, saveDraft } from './storage';
 import { E } from './strings';
@@ -22,7 +24,7 @@ export type SidePanel = (ctx: EditorContext) => { el: HTMLElement; refresh(): vo
 
 const blankQuestion = (): Question => ({ text: '', answers: ['', '', ''], correct: -1 });
 
-export function mountEditor(app: HTMLElement, panels: SidePanel[] = []): void {
+export function mountEditor(app: HTMLElement, panels: SidePanel[] = [sharePanel, settingsPanel, filePanel]): void {
   document.body.classList.add('is-editor');
   let quiz: Quiz = loadDraft() ?? structuredClone(SAMPLE_QUIZ);
 
@@ -155,7 +157,14 @@ export function mountEditor(app: HTMLElement, panels: SidePanel[] = []): void {
     );
   };
 
-  const actions = h('div', { class: 'ed-actions', id: 'ed-actions' });
+  const copyTop = h('button', { class: 'btn btn--dark', type: 'button' }, icon('link'), P.copy);
+  copyTop.addEventListener('click', () => void copyLink(ctx, copyTop));
+  const actions = h(
+    'div',
+    { class: 'ed-actions' },
+    h('button', { class: 'btn btn--ghost ed-play', type: 'button', onclick: () => playTest(ctx) }, icon('play'), P.playTest),
+    copyTop,
+  );
   const bar = h(
     'header',
     { class: 'ed-bar' },
