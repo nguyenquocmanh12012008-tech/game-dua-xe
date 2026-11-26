@@ -1,3 +1,4 @@
+import { Sound } from '../audio/sound';
 import { Session } from '../game/session';
 import { prepareQuestions } from '../quiz/shuffle';
 import type { Quiz } from '../quiz/types';
@@ -30,12 +31,16 @@ export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): vo
     screen.querySelector<HTMLButtonElement>('.btn--primary')?.click();
   });
 
-  const hud = new Hud(() => session.boost());
+  const sound = new Sound();
+  const hud = new Hud(() => session.boost(), sound);
   app.appendChild(hud.el);
 
   const session = new Session(stage, {
     onEvent(e, race) {
       hud.onEvent(e, race);
+      if (e.type === 'answer') (e.correct ? sound.correct() : sound.wrong());
+      if (e.type === 'won') sound.won();
+      if (e.type === 'lost') sound.lost();
       if (e.type === 'won' || e.type === 'lost') {
         window.setTimeout(() => {
           hud.hide();
@@ -45,6 +50,7 @@ export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): vo
     },
     onFrame(race) {
       hud.update(race);
+      sound.engine(race.isOver() ? 0 : race.speed);
     },
   });
   session.car.setColor(quiz.settings.carColor);
@@ -54,6 +60,8 @@ export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): vo
     (document.activeElement as HTMLElement | null)?.blur();
     const race = session.begin(prepareQuestions(quiz.questions, quiz.settings.shuffle), quiz.settings);
     hud.show(race);
+    sound.unlock();
+    sound.startMusic();
   }
 
   show(

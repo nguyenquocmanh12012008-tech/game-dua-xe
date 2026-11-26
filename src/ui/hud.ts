@@ -1,7 +1,9 @@
 import { SPEED_BASE, type Race, type RaceEvent } from '../game/race';
 import { LANE_COLORS, LANE_LETTERS } from '../game/lane-colors';
 import { isTouchDevice } from '../game/scene';
+import type { Sound } from '../audio/sound';
 import { h, heart } from './dom';
+import { icon } from './icons';
 import { T } from './strings';
 
 const FEEDBACK_MS = 1600;
@@ -21,7 +23,7 @@ export class Hud {
   private shownScore = -1;
   private shownLives = -1;
 
-  constructor(onBoost: () => void) {
+  constructor(onBoost: () => void, sound: Sound) {
     this.card.append(this.qtext, this.answers, this.timebar);
     this.card.hidden = true;
     const status = h(
@@ -29,7 +31,12 @@ export class Hud {
       { class: 'hud-status' },
       this.hearts,
       this.progress,
-      h('span', { class: 'hud-score-wrap' }, this.score, h('span', { class: 'hud-score-label' }, T.points)),
+      h(
+        'span',
+        { class: 'hud-right' },
+        h('span', { class: 'hud-score-wrap' }, this.score, h('span', { class: 'hud-score-label' }, T.points)),
+        this.muteButton(sound),
+      ),
     );
     const boost = isTouchDevice()
       ? h(
@@ -47,6 +54,23 @@ export class Hud {
       : null;
     this.el = h('div', { class: 'hud' }, h('div', { class: 'hud-top' }, status, this.card), this.feedback, boost);
     this.el.hidden = true;
+  }
+
+  private muteButton(sound: Sound): HTMLButtonElement {
+    const btn = h('button', { class: 'icon-btn hud-mute', type: 'button' });
+    const paint = () => {
+      btn.replaceChildren(icon(sound.muted ? 'soundOff' : 'soundOn', 20));
+      btn.setAttribute('aria-label', sound.muted ? T.unmute : T.mute);
+      btn.setAttribute('aria-pressed', String(sound.muted));
+      btn.title = sound.muted ? T.unmute : T.mute;
+    };
+    btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    btn.addEventListener('click', () => {
+      sound.setMuted(!sound.muted);
+      paint();
+    });
+    paint();
+    return btn;
   }
 
   show(race: Race): void {

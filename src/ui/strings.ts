@@ -36,5 +36,7 @@ export const T = {
   anonymous: 'Bạn chưa nhập tên',
   teacherLink: 'Giáo viên: soạn bộ câu hỏi của lớp mình',
   screenshotHint: 'Chụp màn hình này để gửi kết quả cho giáo viên.',
+  mute: 'Tắt tiếng',
+  unmute: 'Bật tiếng',
   allRight: 'Không sai câu nào. Tuyệt vời!',
 };
