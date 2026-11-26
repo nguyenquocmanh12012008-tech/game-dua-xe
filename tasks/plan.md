@@ -72,7 +72,7 @@ T13 ── T14 Đăng GitHub Pages  ◄── CHECKPOINT 3
 - [x] T11: Âm thanh và nút tắt tiếng (S)
 - [x] T12: Hiệu ứng (pháo hoa, mất tim, tăng tốc, cảnh vật) và tối ưu hiệu năng (M)
 - [x] T13: Test E2E Playwright và kiểm tra dung lượng bản build (S)
-- [ ] T14: Đăng lên GitHub Pages bằng GitHub Actions (S)
+- [x] T14: Đăng lên GitHub Pages bằng GitHub Actions (S)
 
 ### Checkpoint 3: Hoàn thành V1
 - [ ] Đạt tất cả tiêu chí hoàn thành trong SPEC.md

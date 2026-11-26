@@ -221,7 +221,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `playwright.config.ts`, `e2e/play.spec.ts`, `scripts/check-size.mjs`, `package.json`
 **Quy mô:** S
 
-### - [ ] T14: Đăng lên GitHub Pages
+### - [x] T14: Đăng lên GitHub Pages
 
 **Mô tả:** Hỏi bạn tên repo, tạo repo trên tài khoản `nguyenquocmanh12012008-tech`, đặt `base` trong Vite theo tên repo, và thêm workflow GitHub Actions để tự build và đăng mỗi khi push lên `main`. Viết `README.md` hướng dẫn giáo viên cách dùng. **Hỏi bạn trước khi tạo repo và push.**
 
