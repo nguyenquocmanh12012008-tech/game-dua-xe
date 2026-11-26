@@ -20,6 +20,14 @@ export class GameScene {
   private readonly timer = new THREE.Timer();
   private callbacks: FrameCallback[] = [];
   private running = false;
+  private baseFov = 60;
+  private readonly basePos = new THREE.Vector3();
+  private shakeLeft = 0;
+  /** 0..1, widens the view while boosting. */
+  private kick = 0;
+  kickTarget = 0;
+  private debug: HTMLElement | null = null;
+  private frames: number[] = [];
 
   constructor(private readonly container: HTMLElement) {
     const mobile = isTouchDevice();
@@ -32,7 +40,7 @@ export class GameScene {
     this.scene.background = new THREE.Color(COLORS.sky);
     this.scene.fog = new THREE.Fog(COLORS.sky, 60, 150);
 
-    this.camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
+    this.camera = new THREE.PerspectiveCamera(60, 1, 0.1, 260);
     this.camera.position.set(0, 4.2, 8.5);
     this.camera.lookAt(0, 0.8, -6);
 
@@ -66,10 +74,40 @@ export class GameScene {
     this.camera.aspect = w / h;
     // Narrow portrait screens: pull the camera back and up so the outer lanes stay on screen.
     const portrait = THREE.MathUtils.clamp((1.2 - w / h) / 0.75, 0, 1);
-    this.camera.fov = THREE.MathUtils.lerp(60, 62, portrait);
+    this.baseFov = THREE.MathUtils.lerp(60, 62, portrait);
+    this.camera.fov = this.baseFov;
     this.camera.position.set(0, THREE.MathUtils.lerp(4.2, 10, portrait), THREE.MathUtils.lerp(8.5, 17, portrait));
     this.camera.lookAt(0, 0.8, THREE.MathUtils.lerp(-6, -12, portrait));
+    this.basePos.copy(this.camera.position);
     this.camera.updateProjectionMatrix();
+  }
+
+  /** A short jolt, for losing a life. */
+  shake(seconds = 0.45): void {
+    this.shakeLeft = seconds;
+  }
+
+  /** Show FPS and draw calls (open the game with ?debug). */
+  enableDebug(): void {
+    this.debug = document.createElement('div');
+    this.debug.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9;background:#131416;color:#fff;font:12px system-ui;padding:4px 8px;border-radius:4px;pointer-events:none';
+    document.body.appendChild(this.debug);
+  }
+
+  private camera3(dt: number): void {
+    this.kick += (this.kickTarget - this.kick) * Math.min(1, dt * 4);
+    const fov = this.baseFov + this.kick * 8;
+    if (Math.abs(this.camera.fov - fov) > 0.01) {
+      this.camera.fov = fov;
+      this.camera.updateProjectionMatrix();
+    }
+    this.camera.position.copy(this.basePos);
+    if (this.shakeLeft > 0) {
+      this.shakeLeft -= dt;
+      const a = Math.min(1, this.shakeLeft * 2.5) * 0.35;
+      this.camera.position.x += (Math.random() - 0.5) * a;
+      this.camera.position.y += (Math.random() - 0.5) * a;
+    }
   }
 
   onFrame(cb: FrameCallback): void {
@@ -85,7 +123,14 @@ export class GameScene {
       const dt = Math.min(this.timer.getDelta(), 0.05);
       const elapsed = this.timer.getElapsed();
       for (const cb of this.callbacks) cb(dt, elapsed);
+      this.camera3(dt);
       this.renderer.render(this.scene, this.camera);
+      if (this.debug && Math.floor(elapsed * 4) !== Math.floor((elapsed - dt) * 4)) {
+        this.frames.push(dt);
+        if (this.frames.length > 8) this.frames.shift();
+        const avg = this.frames.reduce((a, b) => a + b, 0) / this.frames.length;
+        this.debug.textContent = `${Math.round(1 / avg)} FPS · ${this.renderer.info.render.calls} draw calls`;
+      }
     });
   }
 }

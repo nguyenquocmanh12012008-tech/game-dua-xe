@@ -54,6 +54,7 @@ export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): vo
     },
   });
   session.car.setColor(quiz.settings.carColor);
+  if (new URLSearchParams(location.search).has('debug')) session.scene.enableDebug();
 
   function play(): void {
     show(null);

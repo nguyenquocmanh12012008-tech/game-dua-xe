@@ -1,4 +1,8 @@
+import * as THREE from 'three';
 import { Car } from './car';
+import { Confetti } from './effects';
+import { LANE_COLORS } from './lane-colors';
+import { Backdrop, FinishLine } from './scenery';
 import { Gate } from './gate';
 import { bindInput } from './input';
 import { Race, SPEED_BASE, type RaceEvent } from './race';
@@ -20,6 +24,9 @@ export class Session {
   readonly car: Car;
   private readonly road = new Road();
   private readonly gate = new Gate();
+  private readonly confetti = new Confetti();
+  private readonly backdrop = new Backdrop();
+  private readonly finish = new FinishLine('VỀ ĐÍCH');
   private race: Race | null = null;
   private gateIndex = -1;
   private idleDistance = 0;
@@ -32,7 +39,7 @@ export class Session {
   ) {
     this.scene = new GameScene(stage);
     this.car = new Car();
-    this.scene.scene.add(this.road.group, this.car.group, this.gate.group);
+    this.scene.scene.add(this.road.group, this.car.group, this.gate.group, this.confetti.mesh, this.backdrop.group, this.finish.group);
     bindInput(stage, (c) => {
       if (!this.race || this.race.isOver()) return;
       if (c === 'boost') this.race.boost();
@@ -50,6 +57,7 @@ export class Session {
     this.race = new Race(questions, settings);
     this.gateIndex = -1;
     this.gate.hide();
+    this.finish.group.visible = false;
     this.car.setColor(settings.carColor);
     this.car.setLanes(this.race.lanes);
     this.race.start();
@@ -61,6 +69,8 @@ export class Session {
   }
 
   private frame(dt: number): void {
+    this.backdrop.update(dt);
+    this.confetti.update(dt);
     const race = this.race;
     if (!race || race.phase === 'ready') {
       this.idleDistance += SPEED_BASE * 0.6 * dt;
@@ -74,7 +84,14 @@ export class Session {
         this.gateIndex = e.index;
         this.gate.setQuestion(race.questions[e.index]);
       } else if (e.type === 'answer') {
-        this.gate.showResult(race.questions[e.index].correct);
+        const q = race.questions[e.index];
+        this.gate.showResult(q.correct);
+        if (e.correct) {
+          const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#1b6c80';
+          this.confetti.burst(new THREE.Vector3(this.car.group.position.x, 1.6, -0.5), [LANE_COLORS[q.correct], accent, "#ffffff", "#ffd400"], 80);
+        } else {
+          this.scene.shake();
+        }
       }
       if ((e.type === 'won' || e.type === 'lost') && !wasOver) this.coast = 20;
       this.listener.onEvent(e, race);
@@ -85,6 +102,10 @@ export class Session {
       speed = this.coast;
       race.distance += speed * dt;
     }
+    this.scene.kickTarget = race.boosting ? 1 : 0;
+    const finishing = race.questionIndex >= race.questions.length && race.phase !== 'lost';
+    this.finish.group.visible = finishing;
+    if (finishing) this.finish.place(race.finish - race.distance);
     this.car.setLanes(race.lanes);
     this.road.lanes = race.lanes;
     this.road.update(race.distance);
