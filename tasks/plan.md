@@ -44,13 +44,13 @@ T13 ── T14 Đăng GitHub Pages  ◄── CHECKPOINT 3
 ## Danh sách task
 
 ### Giai đoạn 1: Nền móng
-- [ ] T1: Khung dự án và cảnh 3D trống (S)
-- [ ] T2: Logic quiz: types, validate, scoring, luật tim (S)
+- [x] T1: Khung dự án và cảnh 3D trống (S)
+- [x] T2: Logic quiz: types, validate, scoring, luật tim (S)
 
 ### Giai đoạn 2: Lõi chơi được (rủi ro cao nên làm sớm)
-- [ ] T3: Đường đua vô tận, xe, đổi làn bằng phím và cảm ứng (M)
-- [ ] T4: Máy trạng thái cuộc đua và cổng câu hỏi có biển đáp án (M)
-- [ ] T5: HUD câu hỏi, tim, điểm; phản hồi đúng/sai; màn thắng/thua (M)
+- [x] T3: Đường đua vô tận, xe, đổi làn bằng phím và cảm ứng (M)
+- [x] T4: Máy trạng thái cuộc đua và cổng câu hỏi có biển đáp án (M)
+- [x] T5: HUD câu hỏi, tim, điểm; phản hồi đúng/sai; màn thắng/thua (M)
 
 ### Checkpoint 1: Chơi được bằng bộ câu mẫu
 - [ ] Chơi hết 5 câu mẫu (cả trường hợp thắng và thua) trên máy tính và điện thoại thật
@@ -58,20 +58,20 @@ T13 ── T14 Đăng GitHub Pages  ◄── CHECKPOINT 3
 - [ ] **Bạn chơi thử và góp ý cảm giác lái, tốc độ, khoảng cách giữa các cổng**
 
 ### Giai đoạn 3: Phần giáo viên
-- [ ] T6: Mã hóa và giải mã link chia sẻ, nạp bộ câu hỏi từ link (S)
-- [ ] T7: Phân tích dữ liệu dán từ Excel (S)
-- [ ] T8: Editor: thêm, sửa, xóa câu hỏi, dán Excel, tự động lưu (M)
-- [ ] T9: Editor: cài đặt (gồm số tim), tạo link, chơi thử, xuất/nhập JSON (M)
+- [x] T6: Mã hóa và giải mã link chia sẻ, nạp bộ câu hỏi từ link (S)
+- [x] T7: Phân tích dữ liệu dán từ Excel (S)
+- [x] T8: Editor: thêm, sửa, xóa câu hỏi, dán Excel, tự động lưu (M)
+- [x] T9: Editor: cài đặt (gồm số tim), tạo link, chơi thử, xuất/nhập JSON (M)
 
 ### Checkpoint 2: Luồng giáo viên → học sinh
 - [ ] Soạn 10 câu, đặt 2 tim → tạo link → mở ở trình duyệt khác → chơi đúng 10 câu đó với 2 tim
 - [ ] **Bạn thử soạn một bộ câu hỏi thật**
 
 ### Giai đoạn 4: Trau chuốt và phát hành
-- [ ] T10: Thương hiệu (tên lớp, logo, màu) và màn bắt đầu có ô nhập tên (S)
-- [ ] T11: Âm thanh và nút tắt tiếng (S)
-- [ ] T12: Hiệu ứng (pháo hoa, mất tim, tăng tốc, cảnh vật) và tối ưu hiệu năng (M)
-- [ ] T13: Test E2E Playwright và kiểm tra dung lượng bản build (S)
+- [x] T10: Thương hiệu (tên lớp, logo, màu) và màn bắt đầu có ô nhập tên (S)
+- [x] T11: Âm thanh và nút tắt tiếng (S)
+- [x] T12: Hiệu ứng (pháo hoa, mất tim, tăng tốc, cảnh vật) và tối ưu hiệu năng (M)
+- [x] T13: Test E2E Playwright và kiểm tra dung lượng bản build (S)
 - [ ] T14: Đăng lên GitHub Pages bằng GitHub Actions (S)
 
 ### Checkpoint 3: Hoàn thành V1

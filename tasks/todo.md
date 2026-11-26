@@ -8,7 +8,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 
 ## Giai đoạn 1: Nền móng
 
-### - [ ] T1: Khung dự án và cảnh 3D trống
+### - [x] T1: Khung dự án và cảnh 3D trống
 
 **Mô tả:** Tạo dự án Vite + TypeScript (strict), cài three.js, lz-string và Vitest. Tạo `index.html` và `main.ts` để vẽ một cảnh 3D gồm bầu trời, mặt đất, một khối hộp tạm làm xe và camera nhìn từ phía sau xe. Cảnh phải co giãn theo kích thước cửa sổ. Thêm `git init` và `.gitignore`.
 
@@ -23,7 +23,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/main.ts`, `src/game/scene.ts`, `.gitignore`
 **Quy mô:** S
 
-### - [ ] T2: Logic quiz: types, validate, scoring, luật tim
+### - [x] T2: Logic quiz: types, validate, scoring, luật tim
 
 **Mô tả:** Định nghĩa các kiểu `Quiz`, `Question` và `Settings` (gồm `lives` từ 1–5, mặc định 3; `questionSeconds`; `shuffle`; tên, logo và màu). Viết `validate()` để kiểm tra dữ liệu hợp lệ và `scoring.ts` để tính điểm (đúng được +100 cộng thêm điểm thưởng theo thời gian) và trừ tim. Viết test trước (TDD). Tạo bộ 5 câu hỏi mẫu.
 
@@ -42,7 +42,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 
 ## Giai đoạn 2: Lõi chơi được
 
-### - [ ] T3: Đường đua vô tận, xe, đổi làn
+### - [x] T3: Đường đua vô tận, xe, đổi làn
 
 **Mô tả:** Dựng đường đua dạng băng chuyền: các đoạn đường, vạch kẻ và cây hai bên trôi về phía camera rồi được tái sử dụng. Dựng xe low-poly (thân, kính, 4 bánh). Đổi làn mượt bằng phím ←/→ hoặc A/D, bằng thao tác vuốt, hoặc chạm vào nửa trái/phải màn hình. Số làn thay đổi được (2–4); xe luôn dừng ở giữa một làn.
 
@@ -57,7 +57,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `src/game/road.ts`, `src/game/car.ts`, `src/game/input.ts`, `src/game/lanes.ts`, `tests/lanes.test.ts`
 **Quy mô:** M
 
-### - [ ] T4: Máy trạng thái cuộc đua và cổng câu hỏi
+### - [x] T4: Máy trạng thái cuộc đua và cổng câu hỏi
 
 **Mô tả:** Viết `race.ts` (logic thuần) với các trạng thái `ready → driving → gate → driving | won | lost`, quản lý câu hiện tại, điểm, tim và thời gian. Trong phần 3D, sinh cổng câu hỏi: đường chia N làn, mỗi làn có màu riêng và một biển đáp án (CanvasTexture, tự xuống dòng, có dấu tiếng Việt). Khi cổng chạm vạch thì gửi số thứ tự làn hiện tại của xe cho `race.ts`.
 
@@ -72,7 +72,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `src/game/race.ts`, `src/game/gate.ts`, `src/game/sign-texture.ts`, `tests/race.test.ts`
 **Quy mô:** M
 
-### - [ ] T5: HUD, phản hồi đúng/sai, màn thắng/thua
+### - [x] T5: HUD, phản hồi đúng/sai, màn thắng/thua
 
 **Mô tả:** Làm lớp HTML đè lên màn 3D: câu hỏi phía trên, danh sách đáp án theo màu làn, số tim (❤️) và điểm ở góc. Trả lời đúng thì hiện chữ xanh và xe tăng tốc. Trả lời sai thì mất tim (có hiệu ứng), xe chậm lại và hiện đáp án đúng 1,5 giây. Màn kết quả hiện thắng/thua, điểm, thời gian, số câu đúng/sai, danh sách câu sai kèm đáp án đúng, và nút Chơi lại. Gom chữ hiển thị vào `strings.ts`.
 
@@ -97,7 +97,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 
 ## Giai đoạn 3: Phần giáo viên
 
-### - [ ] T6: Link chia sẻ
+### - [x] T6: Link chia sẻ
 
 **Mô tả:** Viết `share-link.ts` để chuyển Quiz thành JSON, nén bằng lz-string và tạo `#q=...` (có trường `v: 1`), cùng hàm giải mã ngược lại. `main.ts` đọc hash: nếu có `#q=` thì nạp bộ câu hỏi đó; link hỏng thì báo lỗi thân thiện và cho chơi bộ câu mẫu.
 
@@ -112,7 +112,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `src/quiz/share-link.ts`, `tests/share-link.test.ts`, `src/main.ts`
 **Quy mô:** S
 
-### - [ ] T7: Phân tích dữ liệu dán từ Excel
+### - [x] T7: Phân tích dữ liệu dán từ Excel
 
 **Mô tả:** Viết `parseExcelPaste(text)` nhận các dòng cách nhau bằng Tab theo dạng `Câu hỏi | A | B | C | D | Đáp án đúng`. Chấp nhận 2–4 đáp án; đáp án đúng ghi bằng chữ cái A–D (không phân biệt hoa thường); bỏ qua dòng tiêu đề nếu có. Trả về danh sách câu hỏi và danh sách lỗi theo từng dòng.
 
@@ -126,7 +126,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `src/quiz/parse-excel.ts`, `tests/parse-excel.test.ts`
 **Quy mô:** S
 
-### - [ ] T8: Editor soạn câu hỏi
+### - [x] T8: Editor soạn câu hỏi
 
 **Mô tả:** Làm màn `#editor`: danh sách câu hỏi có nút thêm, sửa, xóa, di chuyển lên/xuống; mỗi câu gồm ô nội dung, 2–4 ô đáp án (giới hạn 40 ký tự) và nút chọn đáp án đúng. Thêm ô "Dán từ Excel" có hiển thị lỗi theo dòng. Tự động lưu vào localStorage (bọc try/catch). Giao diện dùng được trên điện thoại.
 
@@ -141,7 +141,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `src/ui/editor/editor.ts`, `src/ui/editor/question-row.ts`, `src/ui/editor/editor.css`, `src/ui/editor/storage.ts`
 **Quy mô:** M
 
-### - [ ] T9: Editor: cài đặt, tạo link, chơi thử, JSON
+### - [x] T9: Editor: cài đặt, tạo link, chơi thử, JSON
 
 **Mô tả:** Thêm phần cài đặt vào editor: số tim (1–5), thời gian xem mỗi câu, xáo trộn câu và đáp án, tên lớp, logo, màu chủ đạo, màu xe. Thêm các nút **Tạo link** (copy vào clipboard, cảnh báo nếu link quá dài), **Chơi thử** (mở tab mới) và **Xuất/Nhập JSON**. Áp dụng xáo trộn khi bắt đầu chơi.
 
@@ -165,7 +165,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 
 ## Giai đoạn 4: Trau chuốt và phát hành
 
-### - [ ] T10: Thương hiệu và màn bắt đầu
+### - [x] T10: Thương hiệu và màn bắt đầu
 
 **Mô tả:** Màn bắt đầu hiện tên lớp hoặc trung tâm, logo, ô nhập tên học sinh, số câu, số tim và nút Bắt đầu. Áp dụng màu chủ đạo cho HUD và nút bấm, màu xe cho mô hình xe. Màn kết quả hiện tên học sinh, tên lớp và logo để chụp màn hình gửi giáo viên.
 
@@ -179,7 +179,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `src/ui/start-screen.ts`, `src/ui/result-screen.ts`, `src/ui/theme.ts`, `src/game/car.ts`
 **Quy mô:** S
 
-### - [ ] T11: Âm thanh
+### - [x] T11: Âm thanh
 
 **Mô tả:** Thêm tiếng động cơ (tạo bằng WebAudio oscillator, không cần file), âm báo đúng, sai, mất tim, thắng và thua, cùng nhạc nền nhẹ. Thêm nút tắt tiếng và nhớ lựa chọn này. Chỉ khởi động âm thanh sau khi người chơi bấm Bắt đầu.
 
@@ -193,7 +193,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `src/audio/sound.ts`, `src/ui/hud.ts`
 **Quy mô:** S
 
-### - [ ] T12: Hiệu ứng và tối ưu hiệu năng
+### - [x] T12: Hiệu ứng và tối ưu hiệu năng
 
 **Mô tả:** Thêm pháo hoa hoặc hạt sáng khi trả lời đúng, rung camera khi mất tim, hiệu ứng tốc độ khi tăng tốc, thêm cảnh vật (cây, núi xa, mây), và màn về đích hoặc dừng xe. Thêm nút tăng tốc (Space hoặc nút trên màn hình). Đo hiệu năng, tắt bóng đổ trên điện thoại và gộp geometry nếu cần.
 
@@ -207,7 +207,7 @@ Mọi task chỉ tính là xong khi: `npm test`, `npm run typecheck` và `npm ru
 **File:** `src/game/effects.ts`, `src/game/scenery.ts`, `src/game/scene.ts`, `src/game/car.ts`
 **Quy mô:** M
 
-### - [ ] T13: Test E2E và kiểm tra dung lượng
+### - [x] T13: Test E2E và kiểm tra dung lượng
 
 **Mô tả:** Cài Playwright và viết kịch bản: vào editor → dán 3 câu → đặt 1 tim → tạo link → mở link → chơi bằng bàn phím → kiểm tra màn kết quả. Viết thêm kịch bản cố ý trả lời sai để ra màn "Hết mạng!". Thêm script kiểm tra bản build sau khi nén gzip có dung lượng < 1 MB.
 
