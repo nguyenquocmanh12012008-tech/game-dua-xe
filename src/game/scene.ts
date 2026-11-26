@@ -17,7 +17,7 @@ export class GameScene {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
   readonly camera: THREE.PerspectiveCamera;
-  private readonly clock = new THREE.Clock();
+  private readonly timer = new THREE.Timer();
   private callbacks: FrameCallback[] = [];
   private running = false;
 
@@ -64,8 +64,11 @@ export class GameScene {
     const h = this.container.clientHeight || window.innerHeight;
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
-    // Narrow portrait screens need a wider view so all lanes stay visible.
-    this.camera.fov = w / h < 0.8 ? 75 : 60;
+    // Narrow portrait screens: pull the camera back and up so the outer lanes stay on screen.
+    const portrait = THREE.MathUtils.clamp((1.2 - w / h) / 0.75, 0, 1);
+    this.camera.fov = THREE.MathUtils.lerp(60, 62, portrait);
+    this.camera.position.set(0, THREE.MathUtils.lerp(4.2, 10, portrait), THREE.MathUtils.lerp(8.5, 17, portrait));
+    this.camera.lookAt(0, 0.8, THREE.MathUtils.lerp(-6, -12, portrait));
     this.camera.updateProjectionMatrix();
   }
 
@@ -76,10 +79,11 @@ export class GameScene {
   start(): void {
     if (this.running) return;
     this.running = true;
-    this.clock.start();
-    this.renderer.setAnimationLoop(() => {
-      const dt = Math.min(this.clock.getDelta(), 0.05);
-      const elapsed = this.clock.elapsedTime;
+    this.timer.connect(document);
+    this.renderer.setAnimationLoop((time) => {
+      this.timer.update(time);
+      const dt = Math.min(this.timer.getDelta(), 0.05);
+      const elapsed = this.timer.getElapsed();
       for (const cb of this.callbacks) cb(dt, elapsed);
       this.renderer.render(this.scene, this.camera);
     });
