@@ -1,11 +1,12 @@
 import './ui/styles.css';
-import { GameScene } from './game/scene';
-import { Road } from './game/road';
-import { Car } from './game/car';
-import { Gate } from './game/gate';
-import { Race } from './game/race';
-import { bindInput } from './game/input';
+import { Session } from './game/session';
 import { SAMPLE_QUIZ } from './quiz/sample-quiz';
+import type { Quiz } from './quiz/types';
+import { Hud } from './ui/hud';
+import { summarize } from './ui/result-summary';
+import { resultScreen, startScreen } from './ui/screens';
+
+const RESULT_DELAY_MS = 1800;
 
 const app = document.getElementById('app')!;
 const stage = document.createElement('div');
@@ -14,37 +15,46 @@ app.appendChild(stage);
 
 await document.fonts.load('600 48px "IBM Plex Sans"').catch(() => undefined);
 
-const game = new GameScene(stage);
-const road = new Road();
-const car = new Car(SAMPLE_QUIZ.settings.carColor);
-const gate = new Gate();
-game.scene.add(road.group, car.group, gate.group);
+const quiz: Quiz = SAMPLE_QUIZ;
+let screen: HTMLElement | null = null;
 
-const race = new Race(SAMPLE_QUIZ.questions, SAMPLE_QUIZ.settings);
-car.setLanes(race.lanes);
+function show(el: HTMLElement | null): void {
+  screen?.remove();
+  screen = el;
+  if (el) app.appendChild(el);
+}
 
-bindInput(stage, (c) => {
-  if (c === 'boost') race.boost();
-  else car.steer(c === 'left' ? -1 : 1);
+// Enter starts or restarts from the keyboard without stealing focus on load.
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !screen) return;
+  const target = e.target as HTMLElement;
+  if (target.closest('button, input, textarea, select')) return;
+  screen.querySelector<HTMLButtonElement>('.btn--primary')?.click();
 });
 
-let gateIndex = -1;
-game.onFrame((dt) => {
-  for (const e of race.update(dt, car.currentLane())) {
-    if (e.type === 'question') {
-      gateIndex = e.index;
-      gate.setQuestion(race.questions[e.index]);
-      car.setLanes(race.lanes);
-    } else if (e.type === 'answer') {
-      gate.showResult(race.questions[e.index].correct);
+const hud = new Hud(() => session.boost());
+app.appendChild(hud.el);
+
+const session = new Session(stage, {
+  onEvent(e, race) {
+    hud.onEvent(e, race);
+    if (e.type === 'won' || e.type === 'lost') {
+      window.setTimeout(() => {
+        hud.hide();
+        show(resultScreen(summarize(race), play));
+      }, RESULT_DELAY_MS);
     }
-    console.info('race', JSON.stringify(e));
-  }
-  car.setLanes(race.lanes);
-  road.lanes = race.lanes;
-  road.update(race.distance);
-  if (gateIndex >= 0) gate.place(race.gates[gateIndex] - race.distance);
-  car.update(dt, race.speed);
+  },
+  onFrame(race) {
+    hud.update(race);
+  },
 });
-race.start();
-game.start();
+session.car.setColor(quiz.settings.carColor);
+
+function play(): void {
+  show(null);
+  const race = session.begin(quiz.questions, quiz.settings);
+  hud.show(race);
+}
+
+show(startScreen(quiz, play));
