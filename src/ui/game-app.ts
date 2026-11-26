@@ -1,0 +1,55 @@
+import { Session } from '../game/session';
+import type { Quiz } from '../quiz/types';
+import { Hud } from './hud';
+import { summarize } from './result-summary';
+import { resultScreen, startScreen } from './screens';
+
+const RESULT_DELAY_MS = 1800;
+
+/** The student's side: start screen, race, result, again. */
+export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): void {
+  const stage = document.createElement('div');
+  stage.className = 'stage';
+  app.appendChild(stage);
+
+  let screen: HTMLElement | null = null;
+  const show = (el: HTMLElement | null) => {
+    screen?.remove();
+    screen = el;
+    if (el) app.appendChild(el);
+  };
+
+  // Enter starts or restarts from the keyboard without stealing focus on load.
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !screen) return;
+    if ((e.target as HTMLElement).closest('button, input, textarea, select, a')) return;
+    screen.querySelector<HTMLButtonElement>('.btn--primary')?.click();
+  });
+
+  const hud = new Hud(() => session.boost());
+  app.appendChild(hud.el);
+
+  const session = new Session(stage, {
+    onEvent(e, race) {
+      hud.onEvent(e, race);
+      if (e.type === 'won' || e.type === 'lost') {
+        window.setTimeout(() => {
+          hud.hide();
+          show(resultScreen(summarize(race), play));
+        }, RESULT_DELAY_MS);
+      }
+    },
+    onFrame(race) {
+      hud.update(race);
+    },
+  });
+  session.car.setColor(quiz.settings.carColor);
+
+  function play(): void {
+    show(null);
+    const race = session.begin(quiz.questions, quiz.settings);
+    hud.show(race);
+  }
+
+  show(startScreen(quiz, play, brokenLink));
+}

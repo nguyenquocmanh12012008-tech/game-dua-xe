@@ -1,6 +1,7 @@
 import LZString from 'lz-string';
+import { coerceQuiz } from './coerce';
 import { SAMPLE_QUIZ } from './sample-quiz';
-import { DEFAULT_SETTINGS, type Question, type Quiz, type Settings } from './types';
+import type { Quiz, Settings } from './types';
 import { validateQuiz } from './validate';
 
 /**
@@ -14,31 +15,6 @@ export function encodeQuiz(quiz: Quiz): string {
   return LZString.compressToEncodedURIComponent(JSON.stringify(packed));
 }
 
-const str = (v: unknown, fallback: string) => (typeof v === 'string' ? v : fallback);
-const num = (v: unknown, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
-
-function readSettings(raw: unknown): Settings {
-  const s = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-  const d = DEFAULT_SETTINGS;
-  const color = (v: unknown, f: string) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : f);
-  return {
-    title: str(s.title, d.title),
-    logo: str(s.logo, d.logo),
-    accent: color(s.accent, d.accent),
-    carColor: color(s.carColor, d.carColor),
-    lives: num(s.lives, d.lives),
-    questionSeconds: num(s.questionSeconds, d.questionSeconds),
-    shuffle: typeof s.shuffle === 'boolean' ? s.shuffle : d.shuffle,
-  };
-}
-
-function readQuestion(raw: unknown): Question | null {
-  if (!Array.isArray(raw)) return null;
-  const [text, answers, correct] = raw;
-  if (typeof text !== 'string' || !Array.isArray(answers) || !answers.every((a) => typeof a === 'string')) return null;
-  return { text, answers, correct: num(correct, -1) };
-}
-
 /** Decode a link payload; null when it is damaged or fails validation. */
 export function decodeQuiz(code: string): Quiz | null {
   if (!code) return null;
@@ -47,10 +23,11 @@ export function decodeQuiz(code: string): Quiz | null {
     if (!json) return null;
     const data = JSON.parse(json) as unknown;
     if (!Array.isArray(data) || data[0] !== 1 || !Array.isArray(data[2])) return null;
-    const questions = data[2].map(readQuestion);
-    if (questions.some((q) => q === null)) return null;
-    const quiz: Quiz = { v: 1, settings: readSettings(data[1]), questions: questions as Question[] };
-    return validateQuiz(quiz).length ? null : quiz;
+    const questions = data[2].map((q: unknown) =>
+      Array.isArray(q) ? { text: q[0], answers: q[1], correct: q[2] } : null,
+    );
+    const quiz = coerceQuiz({ settings: data[1], questions });
+    return quiz && validateQuiz(quiz).length === 0 ? quiz : null;
   } catch {
     return null;
   }
@@ -59,6 +36,9 @@ export function decodeQuiz(code: string): Quiz | null {
 export function buildShareUrl(base: string, quiz: Quiz): string {
   return `${base.split('#')[0]}#q=${encodeQuiz(quiz)}`;
 }
+
+/** Links longer than this may be cut off by chat apps. */
+export const SAFE_LINK_LENGTH = 8000;
 
 export type Route =
   | { view: 'editor' }
