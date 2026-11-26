@@ -4,11 +4,14 @@ import type { Quiz } from '../quiz/types';
 import { Hud } from './hud';
 import { summarize } from './result-summary';
 import { resultScreen, startScreen } from './screens';
+import { applyTheme } from './theme';
 
 const RESULT_DELAY_MS = 1800;
 
 /** The student's side: start screen, race, result, again. */
 export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): void {
+  applyTheme(quiz.settings);
+  let player = '';
   const stage = document.createElement('div');
   stage.className = 'stage';
   app.appendChild(stage);
@@ -36,7 +39,7 @@ export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): vo
       if (e.type === 'won' || e.type === 'lost') {
         window.setTimeout(() => {
           hud.hide();
-          show(resultScreen(summarize(race), play));
+          show(resultScreen(summarize(race), quiz.settings, player, play));
         }, RESULT_DELAY_MS);
       }
     },
@@ -48,9 +51,19 @@ export function mountGame(app: HTMLElement, quiz: Quiz, brokenLink: boolean): vo
 
   function play(): void {
     show(null);
+    (document.activeElement as HTMLElement | null)?.blur();
     const race = session.begin(prepareQuestions(quiz.questions, quiz.settings.shuffle), quiz.settings);
     hud.show(race);
   }
 
-  show(startScreen(quiz, play, brokenLink));
+  show(
+    startScreen(
+      quiz,
+      (name) => {
+        player = name;
+        play();
+      },
+      brokenLink,
+    ),
+  );
 }

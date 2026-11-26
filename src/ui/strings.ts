@@ -29,5 +29,12 @@ export const T = {
   youChose: 'Bạn chọn',
   answerIs: 'Đáp án đúng',
   brokenLink: 'Link bộ câu hỏi bị lỗi hoặc thiếu. Bạn đang chơi bộ câu mẫu; hãy xin giáo viên gửi lại link.',
+  questionsLabel: 'Số câu',
+  readTime: 'Thời gian đọc',
+  nameLabel: 'Tên của em',
+  namePlaceholder: 'Ví dụ: Nguyễn Minh An',
+  anonymous: 'Bạn chưa nhập tên',
+  teacherLink: 'Giáo viên: soạn bộ câu hỏi của lớp mình',
+  screenshotHint: 'Chụp màn hình này để gửi kết quả cho giáo viên.',
   allRight: 'Không sai câu nào. Tuyệt vời!',
 };
