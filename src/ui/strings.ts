@@ -28,5 +28,6 @@ export const T = {
   review: 'Câu cần xem lại',
   youChose: 'Bạn chọn',
   answerIs: 'Đáp án đúng',
+  brokenLink: 'Link bộ câu hỏi bị lỗi hoặc thiếu. Bạn đang chơi bộ câu mẫu; hãy xin giáo viên gửi lại link.',
   allRight: 'Không sai câu nào. Tuyệt vời!',
 };

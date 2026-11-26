@@ -1,6 +1,6 @@
 import './ui/styles.css';
 import { Session } from './game/session';
-import { SAMPLE_QUIZ } from './quiz/sample-quiz';
+import { readRoute } from './quiz/share-link';
 import type { Quiz } from './quiz/types';
 import { Hud } from './ui/hud';
 import { summarize } from './ui/result-summary';
@@ -15,7 +15,10 @@ app.appendChild(stage);
 
 await document.fonts.load('600 48px "IBM Plex Sans"').catch(() => undefined);
 
-const quiz: Quiz = SAMPLE_QUIZ;
+const route = readRoute(location.hash);
+// Changing the hash (opening another link) starts fresh.
+window.addEventListener('hashchange', () => location.reload());
+const quiz: Quiz = route.view === 'play' ? route.quiz : (await import('./quiz/sample-quiz')).SAMPLE_QUIZ;
 let screen: HTMLElement | null = null;
 
 function show(el: HTMLElement | null): void {
@@ -57,4 +60,4 @@ function play(): void {
   hud.show(race);
 }
 
-show(startScreen(quiz, play));
+show(startScreen(quiz, play, route.view === 'play' && route.source === 'broken'));

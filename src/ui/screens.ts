@@ -9,12 +9,13 @@ function overlay(...content: (Node | null)[]): HTMLElement {
   return h('div', { class: 'overlay' }, h('div', { class: 'sheet' }, ...content));
 }
 
-export function startScreen(quiz: Quiz, onStart: () => void): HTMLElement {
+export function startScreen(quiz: Quiz, onStart: () => void, brokenLink = false): HTMLElement {
   const { settings, questions } = quiz;
   const button = h('button', { class: 'btn btn--primary btn--big', type: 'button', onclick: onStart }, T.start);
   const el = overlay(
     h('div', { class: 'brand' }, h('span', { class: 'brand-name' }, settings.title)),
     h('h1', { class: 'sheet-title' }, T.appName),
+    brokenLink ? h('p', { class: 'notice', role: 'alert' }, T.brokenLink) : null,
     h('p', { class: 'sheet-lead' }, T.rules),
     h(
       'dl',

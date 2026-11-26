@@ -231,6 +231,16 @@ body {
   color: var(--negative);
 }
 
+.notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffedea;
+  color: #831c1e;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 /* ---------- HUD ---------- */
 .hud {
   position: absolute;
